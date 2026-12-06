@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа 6 — буква V</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Лабораторная работа 6. Трёхмерная буква V</h1>
+  <p>Каркасная модель, преобразования и ортографические проекции</p>
+</header>
+
+<main>
+  <section class="view3d">
+    <canvas id="main3d"></canvas>
+    <p class="hint">Перетаскивание — вращение камеры, колесо — приближение. Оси: <b class="cx">X</b>, <b class="cy">Y</b>, <b class="cz">Z</b>.</p>
+  </section>
+
+  <aside class="panel">
+    <fieldset>
+      <legend>Масштабирование</legend>
+      <div class="row3">
+        <label>Sx <input id="sx" type="number" step="0.1" value="1.5"></label>
+        <label>Sy <input id="sy" type="number" step="0.1" value="1.5"></label>
+        <label>Sz <input id="sz" type="number" step="0.1" value="1.5"></label>
+      </div>
+      <button data-op="scale">Применить масштаб</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Перенос</legend>
+      <div class="row3">
+        <label>Tx <input id="tx" type="number" step="0.5" value="1"></label>
+        <label>Ty <input id="ty" type="number" step="0.5" value="0"></label>
+        <label>Tz <input id="tz" type="number" step="0.5" value="0"></label>
+      </div>
+      <button data-op="translate">Применить перенос</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Вращение вокруг произвольной оси</legend>
+      <div class="sub">Точка на оси P</div>
+      <div class="row3">
+        <label>Px <input id="px" type="number" step="0.5" value="0"></label>
+        <label>Py <input id="py" type="number" step="0.5" value="0"></label>
+        <label>Pz <input id="pz" type="number" step="0.5" value="0"></label>
+      </div>
+      <div class="sub">Направление оси d</div>
+      <div class="row3">
+        <label>dx <input id="dx" type="number" step="0.5" value="1"></label>
+        <label>dy <input id="dy" type="number" step="0.5" value="1"></label>
+        <label>dz <input id="dz" type="number" step="0.5" value="0"></label>
+      </div>
+      <label class="angle">Угол, ° <input id="ang" type="number" step="5" value="30"></label>
+      <button data-op="rotate">Повернуть</button>
+    </fieldset>
+
+    <div class="btns">
+      <button id="reset" class="secondary">Сбросить объект</button>
+      <label class="chk"><input type="checkbox" id="showAxis" checked> показывать ось вращения</label>
+      <label class="chk"><input type="checkbox" id="showIdx"> номера вершин</label>
+      <label class="chk"><input type="checkbox" id="auto"> автовращение камеры</label>
+    </div>
+    <p id="error" role="alert"></p>
+  </aside>
+
+  <section class="matrices">
+    <div>
+      <h2>Итоговая матрица преобразования</h2>
+      <table id="mTotal" class="matrix"></table>
+    </div>
+    <div>
+      <h2>Матрица последней операции</h2>
+      <table id="mOp" class="matrix"></table>
+    </div>
+  </section>
+
+  <section class="proj">
+    <figure><canvas id="pXY"></canvas><figcaption>Проекция на Oxy (z = 0)</figcaption></figure>
+    <figure><canvas id="pXZ"></canvas><figcaption>Проекция на Oxz (y = 0)</figcaption></figure>
+    <figure><canvas id="pYZ"></canvas><figcaption>Проекция на Oyz (x = 0)</figcaption></figure>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
